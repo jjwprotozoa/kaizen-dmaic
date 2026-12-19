@@ -60,7 +60,7 @@ Explore the [full toolbox by symptom](kaizen-dmaic/references/toolbox.md) for ot
 From your project folder, run this command with Node.js 18 or later and npm installed.
 
 ```sh
-npx --yes https://github.com/jjwprotozoa/kaizen-dmaic/releases/download/v1.0.0/kaizen-dmaic-1.0.0.tgz
+npx kaizen-dmaic
 ```
 
 It installs the skill in `.agents/skills/kaizen-dmaic/`. Add `--personal` to the command to install under `~/.agents/skills/` for use across projects. An existing installation is preserved.
