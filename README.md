@@ -1,3 +1,5 @@
+<img src="assets/kaizen-icon.png" alt="Kaizen &amp; DMAIC icon" width="80">
+
 # Kaizen & DMAIC
 A process-improvement skill for Codex. Give it a recurring problem, such as “customers keep asking for updates even though we reply within a day.” It helps you decide what to measure, investigate possible causes, and test a change.
 
