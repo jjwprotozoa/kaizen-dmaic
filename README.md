@@ -5,29 +5,50 @@ A process-improvement skill for Codex. Give it a recurring problem, such as “c
 
 **DMAIC** is a five-step method for improving an existing process. It’s useful when a problem keeps coming back and the cause is unclear.
 
-### What DMAIC looks like
+## Kaizen tools for everyday improvement
 
-Suppose customers wait days for a replacement even though packing takes minutes. Here’s how the skill could help.
+Imagine a support team whose customers keep asking when they’ll hear back. Pick the tool that fits what the team needs to learn.
 
-| Step | What you’d do |
+| Tool | How the team could use it |
 | --- | --- |
-| **Define** | Agree on the outcome the customer cares about. Here, measure time from replacement request to dispatch. |
-| **Measure** | Trace recent orders. Record time spent waiting for approval, waiting for packing, and being packed. |
-| **Analyze** | Compare slow orders with quick ones. Do delays cluster around a once-daily approval cutoff? |
-| **Improve** | If the cutoff explains the delay, try a second approval round for one team. Track dispatch time and incorrect approvals. |
-| **Control** | Assign someone to review both measures weekly and agree on when to adjust or reverse the change. |
+| Gemba walk (observe the work) | Sit with an agent as they handle a ticket. Watch where they look for the promised follow-up date. |
+| 5S (organize the workspace) | Remove obsolete reply templates, give current ones clear names, and assign someone to keep them current. |
+| Plan–Do–Check–Act (PDCA) | Predict that adding a next-update date will reduce repeat inquiries. Try it in one queue, check inquiries per ticket and handling time, then keep, adjust, or drop the change. |
+| Standard work | If the trial helps, add the wording and an example to the team’s reply guide so the next agent can repeat it. |
 
-### Which tool would I use?
+## DMAIC tools by phase
 
-| When you see this | Try this tool | Example |
-| --- | --- | --- |
-| A ticket bounces between teams | Swimlane map | Draw one lane per team and trace a ticket. Mark where it returns to a previous owner. |
-| A short task takes days | Value stream map | Split a replacement order’s journey into waiting and working time. Look for the longest queue. |
-| There are too many complaints to investigate at once | Pareto chart | Group complaints by reason and rank them by count. Rank by cost as well to spot rarer, expensive failures. |
-| People disagree about the cause | Fishbone diagram | List possible reasons for late dispatch under staffing, process, and systems. Pick a record that could test each explanation. |
-| The same error keeps returning | Five Whys | Trace a missing address back through the handoff. Check at each step whether it was collected, saved, and visible to dispatch. |
-| You have an idea for a small fix | Plan–Do–Check–Act (PDCA) | Try the update reminder in one queue. Compare repeat inquiries per ticket and handling time before deciding whether to keep it. |
-| You need to know whether a fix lasts | Run chart | Plot weekly dispatch time, mark the pilot date, and watch what happens when order volume rises again. |
+Follow one example through all five phases. Customers wait days for replacement orders even though packing takes minutes. Some tools serve more than one phase. Choose the one that answers the question in front of you.
+
+### 1. Define — What problem are we solving?
+
+- **Voice of the Customer** — Read complaints to learn whether customers care most about approval time, dispatch time, or delivery time.
+- **Project charter** — If dispatch is the concern, agree with the team where the clock starts and stops, who owns the work, and which orders to include.
+- **SIPOC map** — Sketch suppliers, inputs, process, outputs, and customers on one page. Show who supplies the approval and who needs it to release the order.
+
+### 2. Measure — Where does the time go?
+
+- **Check sheet** — For each order, record when the request arrived, when approval came through, and when the parcel shipped. Flag missing timestamps.
+- **Swimlane map** — Trace an order across support, approvals, and packing. Give each team a lane so handoffs and returns are visible.
+- **Value stream map** — Add working and waiting times to the steps. Compare minutes spent packing with hours spent waiting for release.
+
+### 3. Analyze — What explains the delay?
+
+- **Pareto chart** — Group delays by step and rank them by total hours lost. Use the biggest contributor as a starting point for investigation.
+- **Fishbone diagram** — Lay out possible causes of approval delays, such as missing details, staffing gaps, or a daily cutoff. Identify evidence that could rule each one out.
+- **Five Whys** — Trace one late order backward. If the first answer is “it missed approval,” check the cutoff and submission records, then compare with an order that shipped on time.
+
+### 4. Improve — Which change is worth testing?
+
+- **Impact–effort matrix** — If the cutoff causes the delay, compare adding a second approval round with shifting the existing round. Estimate hours saved and staff time required.
+- **Pilot using PDCA** — Try the preferred schedule with one team. Agree in advance on the dispatch-time improvement needed to keep it and the error threshold that would trigger rollback.
+- **Poka-yoke (error-proofing)** — If missing information causes the delay, test a form that flags an incomplete request while the agent can still correct it.
+
+### 5. Control — How will we know the improvement lasts?
+
+- **Run chart** — Plot median dispatch time each week and mark when the pilot started. Look for a sustained shift across busy and quiet weeks.
+- **Standard work** — Document the approval schedule, who covers absences, and how packing learns an order is ready.
+- **Control plan** — Name the person who reviews dispatch times and approval errors, how often they check, and what they do if either measure crosses its agreed threshold.
 
 Explore the [full toolbox by symptom](kaizen-dmaic/references/toolbox.md) for other situations, including capacity limits, inconsistent decisions, and recurring defects. The [field guide](kaizen-dmaic/references/field-guide.md) has a one-page investigation template and three worked examples.
 
