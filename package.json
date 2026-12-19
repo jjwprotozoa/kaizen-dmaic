@@ -1,0 +1,10 @@
+{
+  "name": "kaizen-dmaic",
+  "version": "1.0.0",
+  "description": "Install the Kaizen & DMAIC process-improvement skill for Codex.",
+  "license": "MIT",
+  "repository": "github:jjwprotozoa/kaizen-dmaic",
+  "bin": { "kaizen-dmaic": "bin/install.cjs" },
+  "files": ["bin", "kaizen-dmaic"],
+  "engines": { "node": ">=18" }
+}

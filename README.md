@@ -1,4 +1,4 @@
-<img src="assets/kaizen-icon.png" alt="Kaizen &amp; DMAIC icon" width="80">
+<img src="https://raw.githubusercontent.com/jjwprotozoa/kaizen-dmaic/main/kaizen-dmaic/assets/kaizen-icon.png" alt="Kaizen &amp; DMAIC icon" width="80">
 
 # Kaizen & DMAIC
 A process-improvement skill for Codex. Give it a recurring problem, such as “customers keep asking for updates even though we reply within a day.” It helps you decide what to measure, investigate possible causes, and test a change.
@@ -56,13 +56,16 @@ Explore the [full toolbox by symptom](kaizen-dmaic/references/toolbox.md) for ot
 
 
 ## Install for Codex
-1. Clone this repository with `git clone https://github.com/jjwprotozoa/kaizen-dmaic.git`, then run `cd kaizen-dmaic`.
-2. Put it in `~/.agents/skills/` for personal use, or in `.agents/skills/` at the root of a shared repository for that project. For a personal install on macOS or Linux:
 
-       mkdir -p ~/.agents/skills
-       cp -R kaizen-dmaic ~/.agents/skills/
+From your project folder, run this command with Node.js 18 or later and npm installed.
 
-3. Open Codex and pick the skill with `$kaizen-dmaic`. If it is not listed, restart Codex. On a supported ChatGPT desktop surface, select the installed skill from the skill picker.
+```sh
+npx --yes https://github.com/jjwprotozoa/kaizen-dmaic/releases/download/v1.0.0/kaizen-dmaic-1.0.0.tgz
+```
+
+It installs the skill in `.agents/skills/kaizen-dmaic/`. Add `--personal` to the command to install under `~/.agents/skills/` for use across projects. An existing installation is preserved.
+
+Open Codex and invoke `$kaizen-dmaic`. If you prefer a manual installation, copy the repository’s `kaizen-dmaic/` directory into either skills folder.
 
 For eligible managed ChatGPT workspaces, see OpenAI's skill upload and sharing instructions below.
 
