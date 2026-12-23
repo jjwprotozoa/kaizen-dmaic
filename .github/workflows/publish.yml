@@ -1,0 +1,36 @@
+name: Publish npm release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Published GitHub release version without the v prefix
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Verify and publish the GitHub release archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          archive="kaizen-dmaic-$VERSION.tgz"
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --pattern "$archive"
+          digest=$(gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" --json assets --jq ".assets[] | select(.name == \"$archive\") | .digest")
+          [[ "$digest" == "sha256:$(sha256sum "$archive" | cut -d ' ' -f1)" ]]
+          tar -xOf "$archive" package/package.json | jq -e --arg version "$VERSION" '.name == "kaizen-dmaic" and .version == $version'
+          npm publish "./$archive" --access public --ignore-scripts
