@@ -3,6 +3,8 @@
 # Kaizen & DMAIC
 A process-improvement skill for Codex. Give it a recurring problem, such as “customers keep asking for updates even though we reply within a day.” It helps you decide what to measure, investigate possible causes, and test a change.
 
+[Install the skill](#install-for-codex) · [Use the interactive guide](#start-in-codex) · [Skip straight to a prompt](#skip-the-guide)
+
 **Kaizen** means continuous improvement. The people doing the work look for small changes they can try and learn from. A support team might add a “next update due” line to its replies for one week and count how often customers still need to chase.
 
 **DMAIC** is a five-step method for improving an existing process. It’s useful when a problem keeps coming back and the cause is unclear.
@@ -68,6 +70,32 @@ It installs the skill in `.agents/skills/kaizen-dmaic/`. Add `--personal` to the
 Open Codex and invoke `$kaizen-dmaic`. If you prefer a manual installation, copy the repository’s `kaizen-dmaic/` directory into either skills folder.
 
 For eligible managed ChatGPT workspaces, see OpenAI's skill upload and sharing instructions below.
+
+**Upgrading from 1.0.0?** Move your existing `kaizen-dmaic` folder outside the skills directory as a backup, then run `npx kaizen-dmaic@1.1.0` with the same installation option. The installer preserves existing folders, so running it over an older copy will stop before installing the guide.
+
+## Start in Codex
+
+**In chat**, type `$kaizen-dmaic` on its own. Choose Quick Kaizen for a small experiment, Full DMAIC for a recurring issue, or a single phase. Choose **Help me choose** if you only know the symptom. Codex asks one question at a time. You can go back, change phases, or say “skip guide” and describe the task.
+
+**For interactive cards**, type this in Codex.
+
+```text
+$kaizen-dmaic visual guide
+```
+
+1. Open the local guide in your browser. You can also open `guide.html` directly in the installed `kaizen-dmaic` folder.
+2. Pick a card such as **Analyze causes**. Describe what’s happening and add any evidence or success criteria you have.
+3. Select **Copy prompt**, then paste it into Codex and send it. The page works offline and keeps your answers in the browser until you copy them.
+
+## Skip the guide
+
+Put your request on the same line as the skill name to start directly.
+
+```text
+$kaizen-dmaic Compare approval times before and after the schedule change. Check whether errors increased.
+```
+
+In the browser, **Skip guide · Write my own prompt** lets you compose a request without choosing a card.
 
 ## Try it with synthetic data
 > Use $kaizen-dmaic to diagnose this fictional help desk funnel: 100 requests received, 80 triaged, 60 assigned, and 45 resolved within two days. All are from the same mature cohort. Identify the largest loss, distinguish the observation from possible causes, and propose one reversible pilot with a measurable success threshold and a rollback trigger. Do not make changes or contact anyone.

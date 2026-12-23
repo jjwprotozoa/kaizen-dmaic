@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaizen &amp; DMAIC · Process guide</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#101919; color:#f5f4eb; font:16px/1.5 Inter,system-ui,sans-serif }
+main { max-width:1000px; margin:auto; padding:5vh 5vw }
+header, .actions { display:flex; align-items:center; gap:14px; flex-wrap:wrap }
+img { border-radius:50%; width:56px }
+header { font-weight:650; font-size:19px }
+h1 { font-size:clamp(28px,4vw,42px); line-height:1.16; letter-spacing:-.035em; margin:36px 0 22px }
+#choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr)); gap:12px }
+button,textarea { font:inherit; color:inherit; border:1px solid #465959; border-radius:12px; background:#1b2929; padding:12px 18px }
+button { cursor:pointer; font-weight:600 }
+#choices button { display:flex; flex-direction:column; text-align:left; padding:20px; gap:9px; font-size:18px }
+span, p { color:#bdccca; font-weight:400; font-size:15px }
+small { margin-top:auto; padding-top:12px; color:#8ce4c8; font-size:14px }
+button:hover { background:#263c38; border-color:#8ce4c8 }
+:focus-visible { outline:3px solid #f7ba6b; outline-offset:3px }
+.primary { background:#8ce4c8; color:#102922 }
+.primary:hover { background:#aff4dc }
+label { display:block; margin:20px 0 6px; font-weight:600 }
+textarea { width:100%; resize:vertical; min-height:90px }
+.actions { margin:22px 0 }
+#status { color:#8ce4c8 }
+</style>
+<main>
+<header><img alt="" src="assets/kaizen-icon.png">Kaizen &amp; DMAIC</header>
+<section id="home">
+<h1 tabindex="-1">What would you like to improve?</h1>
+<div id="choices"></div>
+<div class="actions"><button id="skip">Skip guide · Write my own prompt</button></div>
+</section>
+<section id="detail" hidden>
+<h1 tabindex="-1" id="title"></h1>
+<form id="questions">
+<label for="problem">What’s happening?</label>
+<textarea id="problem" placeholder="Replacement orders take days to ship. Packing takes ten minutes."></textarea>
+<div id="extra">
+<label for="evidence" id="question"></label>
+<textarea id="evidence" placeholder="Optional · Add a recent example or available measurements"></textarea>
+<label for="goal">What would success look like?</label>
+<textarea id="goal" placeholder="Optional · Include any limits or risks"></textarea>
+</div>
+</form>
+<label for="prompt">Your Codex prompt</label>
+<textarea id="prompt" rows="6" readonly></textarea>
+<div class="actions"><button id="back">Back</button><button class="primary" id="copy">Copy prompt</button></div>
+<p role="status" id="status"></p>
+<p>Paste the prompt into Codex in the project where you installed the skill. This page works offline.</p>
+</section>
+</main>
+<script>
+const paths = [
+  ['Quick Kaizen', 'Try a small change in everyday work.', 'PDCA', 'Which step would you change first?', 'Plan a small reversible PDCA test with a prediction, success measure and rollback trigger.'],
+  ['Full DMAIC', 'Work through a recurring problem from start to finish.', 'Five phases', 'Who is affected and how often?', 'Guide me through DMAIC one phase at a time, starting with Define.'],
+  ['Define the problem', 'Agree on the scope and the customer outcome.', 'SIPOC', 'Where does the process start and end?', 'Help me define the scope, customer outcome and handoffs using SIPOC.'],
+  ['Measure performance', 'Find where time or customers are lost.', 'Process map', 'What timestamps or counts are available?', 'Map the steps and establish a baseline with consistent units and time windows.'],
+  ['Analyze causes', 'Investigate a delay or recurring defect.', 'Five Whys', 'What differs between a failure and a success?', 'Use Five Whys to distinguish evidence from hypotheses and identify a test for each plausible cause.'],
+  ['Improve a step', 'Choose a fix and design a pilot.', 'Impact and effort', 'Which fixes are you considering?', 'Compare options by impact and effort and design a reversible pilot with a rollback trigger.'],
+  ['Control the change', 'Check whether an improvement lasts.', 'Control plan', 'What changed and when?', 'Compare outcomes before and after the change and define the owner, review interval and response threshold.'],
+  ['Help me choose', 'Start with a symptom and pick a method.', 'Guided diagnosis', 'Is this a new process or an existing one?', 'Choose a suitable method and guide me through the first useful step.']
+];
+const get = id => document.getElementById(id);
+let selected;
+function buildPrompt() {
+  const parts = ['$kaizen-dmaic', selected?.[4], get('problem').value.trim()];
+  if (selected) {
+    if (get('evidence').value.trim()) parts.push(selected[3], get('evidence').value.trim());
+    if (get('goal').value.trim()) parts.push('Aim for', get('goal').value.trim());
+  }
+  get('prompt').value = parts.filter(Boolean).join(' ');
+  get('status').textContent = '';
+}
+function showPath(path) {
+  if (selected !== path) get('evidence').value = '';
+  selected = path;
+  get('home').hidden = true;
+  get('detail').hidden = false;
+  get('title').textContent = path?.[0] ?? 'Write your own prompt';
+  get('extra').hidden = !path;
+  get('question').textContent = path?.[3] ?? '';
+  get('problem').required = !path;
+  buildPrompt();
+  get('title').focus();
+}
+for (const path of paths) {
+  const button = document.createElement('button');
+  button.innerHTML = path[0] + '<span>' + path[1] + '</span><small>' + path[2] + ' →</small>';
+  button.onclick = () => showPath(path);
+  get('choices').append(button);
+}
+get('skip').onclick = () => showPath(null);
+get('questions').oninput = buildPrompt;
+get('back').onclick = () => {
+  get('detail').hidden = true;
+  get('home').hidden = false;
+  document.querySelector('#home h1').focus();
+};
+get('copy').onclick = async () => {
+  if (!selected && !get('problem').value.trim()) {
+    get('problem').focus();
+    get('status').textContent = 'Enter your request first.';
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(get('prompt').value);
+    get('status').textContent = 'Copied. Paste into Codex to continue.';
+  } catch {
+    get('prompt').select();
+    get('status').textContent = 'Press Ctrl+C or Command+C to copy the selected prompt.';
+  }
+};
+</script>
+</html>

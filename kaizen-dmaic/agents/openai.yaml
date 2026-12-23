@@ -2,4 +2,4 @@ interface:
   display_name: "Kaizen & DMAIC"
   icon_large: ./assets/kaizen-icon.png
   short_description: "Find bottlenecks, test fixes and sustain gains"
-  default_prompt: "Use $kaizen-dmaic to diagnose the biggest process loss, test a reversible improvement and define how to verify the result."
+  default_prompt: "$kaizen-dmaic"
